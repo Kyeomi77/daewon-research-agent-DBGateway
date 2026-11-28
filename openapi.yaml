@@ -1,0 +1,248 @@
+openapi: 3.0.3
+info:
+  title: DB Gateway (Keywert / Technomics)
+  description: 로그인 기반 유료 DB를 Gemini Enterprise 에이전트용 REST API 로 노출하는 헤드리스 브라우저 래퍼
+  version: 1.0.0
+paths:
+  /search-keywert:
+    post:
+      summary: Keywert 글로벌 특허 검색
+      description: Keywert 에서 글로벌 특허를 검색하고 결과 목록(제목/URL/요약/표 셀)을 반환.
+      operationId: searchKeywert
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchReq'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResp'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /keywert/patent:
+    post:
+      summary: Keywert 특허 명세서·청구항 전문 조회
+      description: 특허 상세 페이지의 명세서/청구항 전문. url 또는 query(특허번호)로 지정.
+      operationId: getKeywertPatent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DetailReq'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailResp'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /search-technomics:
+    post:
+      summary: 내일의 신약(明日の新薬) 검색
+      description: 일본 신약 개발·특허·물질 DB 검색. 일본어 검색어를 권장.
+      operationId: searchTechnomics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchReq'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResp'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /technomics/detail:
+    post:
+      summary: 내일의 신약 상세 조회
+      operationId: getTechnomicsDetail
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DetailReq'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailResp'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+components:
+  schemas:
+    DetailReq:
+      properties:
+        url:
+          title: Url
+          description: 검색 결과에서 받은 상세 URL (해당 사이트 도메인만 허용)
+          type: string
+          nullable: true
+        query:
+          title: Query
+          description: 'url 이 없을 때: 검색 후 첫 결과를 상세 조회 (예: 특허번호)'
+          type: string
+          maxLength: 300
+          nullable: true
+      type: object
+      title: DetailReq
+    DetailResp:
+      properties:
+        site:
+          type: string
+          title: Site
+        found:
+          type: boolean
+          title: Found
+        url:
+          title: Url
+          type: string
+          nullable: true
+        title:
+          title: Title
+          type: string
+          nullable: true
+        sections:
+          additionalProperties:
+            type: string
+          type: object
+          title: Sections
+          default: {}
+        full_text:
+          title: Full Text
+          type: string
+          nullable: true
+        truncated:
+          type: boolean
+          title: Truncated
+          default: false
+        query:
+          title: Query
+          type: string
+          nullable: true
+      type: object
+      required:
+      - site
+      - found
+      title: DetailResp
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    SearchReq:
+      properties:
+        query:
+          type: string
+          maxLength: 300
+          minLength: 1
+          title: Query
+          description: 검색어 (키워드/출원번호/물질명 등)
+        max_results:
+          type: integer
+          maximum: 50.0
+          minimum: 1.0
+          title: Max Results
+          default: 10
+      type: object
+      required:
+      - query
+      title: SearchReq
+    SearchResp:
+      properties:
+        site:
+          type: string
+          title: Site
+        query:
+          type: string
+          title: Query
+        count:
+          type: integer
+          title: Count
+        results:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Results
+        page_url:
+          type: string
+          title: Page Url
+      type: object
+      required:
+      - site
+      - query
+      - count
+      - results
+      - page_url
+      title: SearchResp
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    APIKeyHeader:
+      type: apiKey
+      in: header
+      name: X-API-Key
+servers:
+- url: https://YOUR-CLOUD-RUN-URL
