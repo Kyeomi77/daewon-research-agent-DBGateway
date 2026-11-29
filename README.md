@@ -27,7 +27,7 @@ Keywert / 내일의 신약  →  JSON 반환  →  Gemini 요약 답변
 ## 1. 저장소 구조
 
 ```
-db-gateway/
+daewon-research-agent-DBGateway/
 ├─ app/
 │  ├─ main.py        # FastAPI 엔드포인트, API Key 검증, 오류 매핑
 │  ├─ sites.py       # 사이트 어댑터(로그인 / 검색 / 상세·청구항 추출)
@@ -111,8 +111,8 @@ python scripts/inspect_site.py technomics "パクリタキセル"
 ```bash
 export PROJECT_ID=<프로젝트ID>
 export REGION=asia-northeast3            # 서울
-export SERVICE=db-gateway
-export REPO=db-gateway
+export SERVICE=daewon-research-agent-DBGateway
+export REPO=daewon-research-agent-DBGateway
 gcloud config set project $PROJECT_ID
 
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
@@ -137,8 +137,8 @@ python3 -c "import secrets;print(secrets.token_urlsafe(32))" | gcloud secrets cr
 ### 6-3. 런타임 서비스 계정 (최소 권한)
 
 ```bash
-gcloud iam service-accounts create db-gateway-sa --display-name="DB Gateway runtime"
-SA=db-gateway-sa@$PROJECT_ID.iam.gserviceaccount.com
+gcloud iam service-accounts create daewon-research-agent-DBGateway-sa --display-name="DB Gateway runtime"
+SA=daewon-research-agent-DBGateway-sa@$PROJECT_ID.iam.gserviceaccount.com
 for s in keywert-id keywert-pw technomics-id technomics-pw gateway-api-key; do
   gcloud secrets add-iam-policy-binding $s --member=serviceAccount:$SA --role=roles/secretmanager.secretAccessor
 done
