@@ -2,12 +2,12 @@ openapi: 3.0.3
 info:
   title: DB Gateway (Keywert / Technomics)
   description: 로그인 기반 유료 DB를 Gemini Enterprise 에이전트용 REST API 로 노출하는 헤드리스 브라우저 래퍼
-  version: 1.0.0
+
 paths:
   /search-keywert:
     post:
       summary: Keywert 글로벌 특허 검색
-      description: Keywert 에서 글로벌 특허를 검색하고 결과 목록(제목/URL/요약/표 셀)을 반환.
+      description: Keywert 에서 글로벌 특허를 검색하고 결과 목록(제목/URL/요약/표 셀)을 반환
       operationId: searchKeywert
       requestBody:
         content:

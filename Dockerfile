@@ -1,4 +1,4 @@
-# Playwright 버전과 이미지 태그를 반드시 일치시킬 것 (requirements.txt 의 playwright==1.49.0)
+## Playwright 버전과 이미지 태그를 반드시 일치시킬 것 (requirements.txt 의 playwright==1.49.0)
 FROM mcr.microsoft.com/playwright/python:v1.49.0-jammy
 
 ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=8080

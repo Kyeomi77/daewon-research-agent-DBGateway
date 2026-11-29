@@ -4,7 +4,7 @@ Cloud Run 게이트웨이(IAM 보호)를 호출하는 4개 도구를 가진다.
 Agent Engine 실행 서비스 계정에 게이트웨이 서비스의 roles/run.invoker 가 필요하다.
 
 환경변수:
-  GATEWAY_URL  : Cloud Run 서비스 URL (예: https://db-gateway-xxxx-du.a.run.app)
+  GATEWAY_URL  : Cloud Run 서비스 URL (예: https://daewon-research-agent-DBGateway-xxxx-du.a.run.app)
   GATEWAY_API_KEY (선택): 게이트웨이에 API_KEY 를 설정한 경우
 """
 from __future__ import annotations

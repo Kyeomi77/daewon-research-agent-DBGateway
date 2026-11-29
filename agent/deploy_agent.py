@@ -1,4 +1,4 @@
-"""ADK 에이전트를 Vertex AI Agent Engine 에 배포.
+"""ADK 에이전트를 Vertex AI Agent Engine 에 배포
 
   export PROJECT_ID=... REGION=asia-northeast3 STAGING_BUCKET=gs://<bucket> GATEWAY_URL=https://...
   python agent/deploy_agent.py

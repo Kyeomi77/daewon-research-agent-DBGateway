@@ -1,6 +1,6 @@
 """FastAPI 에서 OpenAPI 명세를 openapi.yaml 로 내보낸다.
 
-  python scripts/export_openapi.py https://db-gateway-xxxx-du.a.run.app
+  python scripts/export_openapi.py https://daewon-research-agent-DBGateway-xxxx-du.a.run.app
 """
 import os
 import sys

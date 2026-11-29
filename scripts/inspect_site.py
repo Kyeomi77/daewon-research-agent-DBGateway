@@ -4,7 +4,7 @@
   export KEYWERT_ID=... KEYWERT_PW=...     # 로컬 셸에서만, 파일에 저장 금지
   python scripts/inspect_site.py keywert "paclitaxel"
   python scripts/inspect_site.py technomics "パクリタキセル" --headed
-결과: 단계별 스크린샷(shots/*.png)과 추출 결과를 출력한다.
+결과: 단계별 스크린샷(shots/*.png)과 추출 결과를 출력
 """
 import argparse
 import asyncio
